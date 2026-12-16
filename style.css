@@ -903,3 +903,176 @@ body.orientation-required {overflow:hidden !important;touch-action:none !importa
 @media(prefers-reduced-motion:reduce) {
   #entrySequence::before,#entrySequence::after,.entry-card,.rotate-device {animation:none !important}
 }
+
+/* ============================================================
+   PHONE LANDSCAPE LAYOUT · true compact-screen composition
+   The 16:9 artwork is fitted vertically by the canvas renderer on
+   touch phones, with the page background extending the side gutters.
+   ============================================================ */
+@media screen and (orientation: landscape) and (max-height: 600px) {
+  html, body {
+    width:100% !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+    overscroll-behavior:none !important;
+  }
+  #world {
+    width:100vw !important;
+    height:100dvh !important;
+    max-height:100dvh !important;
+    background-position:center !important;
+    background-size:cover !important;
+  }
+
+  /* Opening screen: keep the composition readable in a short viewport. */
+  .logo {left:12px !important;top:8px !important;gap:7px !important;font-size:9px !important}
+  .logo .star {width:14px !important;height:14px !important}
+  .logo i {width:clamp(24px,6vw,58px) !important}
+  .gnav {display:none !important}
+  .titleblock {
+    left:clamp(16px,5vw,42px) !important;
+    top:48% !important;
+    max-width:52vw !important;
+  }
+  .h1 .the {font-size:clamp(14px,3.1vh,22px) !important}
+  .h1 .l2,.h1 .l3 {font-size:clamp(27px,7.2vh,48px) !important;line-height:.9 !important}
+  .sub {margin:8px 0 !important;font-size:clamp(7px,1.45vh,10px) !important;letter-spacing:.22em !important}
+  .kr {font-size:clamp(10px,2.2vh,14px) !important;line-height:1.55 !important}
+  .kr p+p {margin-top:.35em !important}
+  .cta {margin-top:12px !important}
+  .enter {padding:10px 18px !important;gap:9px !important;font-size:clamp(10px,2.2vh,14px) !important;letter-spacing:.24em !important}
+  .enter .gem {width:6px !important;height:6px !important}
+  .gfoot {left:12px !important;right:12px !important;bottom:7px !important;gap:8px !important;font-size:7px !important;letter-spacing:.08em !important}
+  .gfoot .ln {max-width:15vw !important}
+  .gfoot span {gap:5px !important}
+
+  /* Gate HUD: move away from the artwork's embedded music strip. */
+  .hud-clock {left:auto !important;right:9px !important;top:7px !important;transform:none !important;min-width:0 !important;padding:4px 8px !important;column-gap:8px !important}
+  #siteClock {font-size:14px !important;letter-spacing:.08em !important}
+  #siteDate {font-size:6px !important;padding-left:7px !important}
+  .hud-clock-label {font-size:6px !important}
+  .hud-footer {left:auto !important;right:8px !important;bottom:7px !important;transform:none !important;gap:7px !important;padding:4px 7px !important}
+  .hud-item {font-size:5px !important;letter-spacing:.08em !important;gap:4px !important}
+  .hud-separator {height:9px !important}
+  #fullscreenBtn {font-size:6px !important;padding-left:7px !important}
+  .fullscreen-glyph {font-size:13px !important}
+
+  /* World navigation: all seven destinations fit in a single compact rail. */
+  #dock {
+    left:50% !important;
+    bottom:calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+    width:min(490px,calc(100vw - 16px)) !important;
+    max-width:calc(100vw - 16px) !important;
+    display:flex !important;
+    justify-content:space-around !important;
+    gap:1px !important;
+    padding:4px 5px !important;
+    border-radius:24px !important;
+    overflow-x:auto !important;
+    scrollbar-width:none !important;
+  }
+  #dock::-webkit-scrollbar {display:none !important}
+  #dock button {
+    flex:1 1 0 !important;
+    min-width:34px !important;
+    padding:5px 2px !important;
+    gap:2px !important;
+    border-radius:16px !important;
+  }
+  #dock button .g {font-size:clamp(13px,3.2vh,17px) !important}
+  #dock button .k {font-size:clamp(7px,1.55vh,9px) !important;letter-spacing:0 !important}
+
+  /* Persistent music player becomes a small floating control in the upper-left. */
+  body.mode-world:not(.mode-echo):not(.mode-cine) #worldPlayer {
+    left:calc(7px + env(safe-area-inset-left, 0px)) !important;
+    right:auto !important;
+    top:calc(7px + env(safe-area-inset-top, 0px)) !important;
+    bottom:auto !important;
+    width:min(220px,29vw) !important;
+    min-height:0 !important;
+    padding:6px 8px !important;
+    gap:7px !important;
+    border-radius:12px !important;
+  }
+  .wp-vinyl {width:34px !important;height:34px !important}
+  .wp-content {gap:1px !important}
+  .wp-kicker,#wpArtist {display:none !important}
+  #wpTitle {font-size:10px !important;line-height:1.2 !important}
+  .wp-progress {height:2px !important;margin:3px 0 1px !important}
+  .wp-controls {gap:2px !important}
+  .wp-controls button {min-width:20px !important;height:19px !important;font-size:10px !important}
+  .wp-controls #wpPlay {width:21px !important;height:21px !important;font-size:8px !important}
+  .wp-controls #wpPlaylist {font-size:7px !important;padding:0 4px !important}
+
+  /* Floating story captions and station labels must clear the dock. */
+  #story {bottom:calc(62px + env(safe-area-inset-bottom, 0px)) !important;width:min(82vw,650px) !important}
+  #story p {font-size:clamp(11px,2.7vh,16px) !important;line-height:1.55 !important;letter-spacing:.025em !important}
+  #story small {font-size:.58em !important;margin-bottom:5px !important}
+  .spot {gap:3px !important}
+  .spot .ring {width:clamp(28px,7vh,38px) !important;height:clamp(28px,7vh,38px) !important;font-size:15px !important}
+  .spot .ring::before,.spot .ring::after {inset:-5px !important}
+  .spot .nm {font-size:clamp(9px,2vh,12px) !important}
+  .spot .en {font-size:6px !important;letter-spacing:.18em !important}
+
+  /* Content panels adapt to the short landscape height and scroll internally. */
+  #rec {
+    left:50% !important;top:50% !important;right:auto !important;bottom:auto !important;
+    width:min(420px,84vw) !important;max-height:calc(100dvh - 16px) !important;
+    transform:translate(-50%,-50%) !important;padding:10px 12px !important;
+    overflow-y:auto !important;
+  }
+  #rec.min {transform:translate(calc(-50% - 190px),-50%) !important}
+  #q {max-height:80px !important;overflow:auto !important}
+  #book {padding:5px !important;overflow:hidden !important}
+  .archive-window {width:98vw !important;height:calc(100dvh - 10px) !important;max-height:calc(100dvh - 10px) !important;grid-template-columns:150px minmax(0,1fr) !important}
+  .archive-rail {padding:10px !important}
+  .rail-emblem {width:36px !important;height:36px !important}
+  .rail-title,.rail-copy,.rail-bottom {display:none !important}
+  .archive-main {min-height:0 !important}
+  .shead {padding:7px 12px 4px !important}
+  .pages {min-height:0 !important}
+  .page {padding:10px 16px 18px !important;font-size:12px !important;line-height:1.65 !important}
+  .page h2 {font-size:clamp(20px,4vh,28px) !important}
+  .page canvas.glyph {height:90px !important}
+  .sfoot {padding:6px 10px 8px !important}
+  .sfoot button {padding:5px 9px !important;font-size:10px !important}
+  #echoPanel {
+    left:50% !important;bottom:6px !important;transform:translateX(-50%) !important;
+    width:min(700px,96vw) !important;max-height:calc(100dvh - 12px) !important;
+    padding:10px 14px !important;overflow-y:auto !important;
+  }
+  #eMsg {font-size:clamp(14px,3.5vh,20px) !important;margin:4px 0 8px !important}
+  #eIn {padding:8px 12px !important;font-size:14px !important}
+  #eGo {padding:0 16px !important;font-size:12px !important}
+  .enote {font-size:9px !important;margin-top:5px !important}
+  #entrySequence {padding:0 12px calc(48px + env(safe-area-inset-bottom, 0px)) !important;place-items:end center !important}
+  .entry-card {width:min(400px,80vw) !important;padding:9px 12px 8px !important}
+  .entry-stage {margin-top:7px !important;font-size:clamp(12px,3vh,16px) !important}
+  .entry-caption {font-size:10px !important;margin-top:4px !important}
+  .entry-progress {margin:8px 0 5px !important}
+  .entry-progress-meta {font-size:5px !important}
+}
+
+/* Very short landscape browser viewports (mobile browser chrome visible). */
+@media screen and (orientation: landscape) and (max-height: 390px) {
+  .hud-footer {display:none !important}
+  .hud-clock {top:4px !important;right:5px !important;padding:3px 6px !important}
+  #dock {bottom:calc(3px + env(safe-area-inset-bottom, 0px)) !important;padding:3px !important}
+  #dock button {padding:3px 1px !important}
+  body.mode-world:not(.mode-echo):not(.mode-cine) #worldPlayer {top:4px !important;left:5px !important;padding:4px 6px !important;width:min(190px,26vw) !important}
+  #story {bottom:54px !important}
+  #story p {font-size:11px !important}
+  #entrySequence {padding-bottom:42px !important}
+}
+
+/* Keep compact controls out of the way whenever a full reading/listening panel is open. */
+@media screen and (orientation: landscape) and (max-height: 600px) {
+  body:has(#book.show) #worldPlayer,
+  body:has(#rec.open) #worldPlayer {display:none !important;}
+  body.playlist-gate-open #rec {
+    left:8px !important;top:auto !important;bottom:8px !important;
+    width:min(360px,72vw) !important;max-height:calc(100dvh - 16px) !important;
+    transform:none !important;
+  }
+}

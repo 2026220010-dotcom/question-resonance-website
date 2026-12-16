@@ -789,12 +789,19 @@ const mobileDeviceLike=()=>{
   const ua=navigator.userAgent||'';
   const uaMobile=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua);
   const touchDevice=(navigator.maxTouchPoints||0)>0 || !!window.matchMedia?.('(pointer: coarse)').matches;
-  const shortSide=Math.min(window.screen?.width||window.innerWidth,window.screen?.height||window.innerHeight);
-  return uaMobile || (touchDevice && shortSide<=900);
+  const sw=window.screen?.width||window.innerWidth, sh=window.screen?.height||window.innerHeight;
+  const shortSide=Math.min(sw,sh);
+  return uaMobile || (touchDevice && shortSide<=1100);
 };
 function updateOrientationPrompt(){
-  const portrait=window.matchMedia ? window.matchMedia('(orientation: portrait)').matches : window.innerHeight>=window.innerWidth;
-  const show=mobileDeviceLike() && portrait;
+  const vw=window.visualViewport?.width||window.innerWidth;
+  const vh=window.visualViewport?.height||window.innerHeight;
+  const mediaPortrait=!!window.matchMedia?.('(orientation: portrait)').matches;
+  const screenType=window.screen?.orientation?.type||'';
+  const portrait=screenType ? screenType.startsWith('portrait') : (mediaPortrait || vh>vw);
+  const isMobile=mobileDeviceLike();
+  const show=isMobile && portrait;
+  document.body.classList.toggle('phone-landscape',isMobile && !portrait);
   if(orientationPrompt){
     orientationPrompt.classList.toggle('show',show);
     orientationPrompt.setAttribute('aria-hidden',String(!show));
@@ -803,9 +810,9 @@ function updateOrientationPrompt(){
 }
 updateOrientationPrompt();
 window.addEventListener('resize',updateOrientationPrompt,{passive:true});
-window.addEventListener('orientationchange',()=>setTimeout(updateOrientationPrompt,180),{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(updateOrientationPrompt,220),{passive:true});
 window.visualViewport?.addEventListener('resize',updateOrientationPrompt,{passive:true});
-screen.orientation?.addEventListener?.('change',()=>setTimeout(updateOrientationPrompt,180));
+window.screen?.orientation?.addEventListener?.('change',()=>setTimeout(updateOrientationPrompt,220));
 
 /* ════════ 입장 연출 ════════ */
 let boostT=1;
@@ -1131,7 +1138,15 @@ function __frame(now){
 
     // Always use a true cover scale: the illustrated world must reach every viewport edge.
     // Never shrink the 1672×941 scene to fit; crop its edges instead of exposing black bars.
-    const baseScale=Math.max(W/WORLD_W,H/WORLD_H);
+    // On compact phones held horizontally, fit the entire 16:9 artwork inside
+    // the shorter viewport dimension. The CSS background fills the side gutters,
+    // while the full composition and all mapped touch targets remain visible.
+    const compactPhoneLandscape = W > H && H <= 560 && W <= 1100 &&
+      (/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||'') ||
+       (navigator.maxTouchPoints || 0) > 0 || !!window.matchMedia?.('(pointer: coarse)').matches);
+    const baseScale = compactPhoneLandscape
+      ? Math.min(W/WORLD_W, H/WORLD_H)
+      : Math.max(W/WORLD_W, H/WORLD_H);
     S=Math.max(.18,baseScale)*cam.z;
     // Keep the camera inside the visible world bounds at the current zoom and viewport size.
     // This prevents dragging or station fly-ins from revealing empty canvas outside the artwork.
