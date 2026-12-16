@@ -20,6 +20,11 @@ const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const gateArtwork=new Image();gateArtwork.src='world-illustration.webp';
 const parkIllustration=new Image();parkIllustration.src='world-background.webp';
+function isCompactPhoneLandscape(){
+  const uaMobile=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||'');
+  const touchDevice=(navigator.maxTouchPoints||0)>0 || !!window.matchMedia?.('(pointer: coarse)').matches;
+  return W>H && H<=600 && W<=1100 && (uaMobile || touchDevice);
+}
 let worldSceneActive=false;
 const ferrisArtwork=new Image();ferrisArtwork.src='ferris-wheel-original.png';
 const birdArtwork=new Image();birdArtwork.src='white-bird-original.png';
@@ -516,7 +521,11 @@ function drawAmbient(c){
 function drawScene(dt){
     sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,sc.width,sc.height);
     const gateScene = mode==='gate' || (mode==='cine' && !worldSceneActive);
-    const baseArtwork = gateScene ? gateArtwork : parkIllustration;
+    // On a phone, the opening canvas uses the clean environment plate and
+    // the HTML gate supplies readable title, navigation and intro text.
+    // Desktop keeps the original fully-composed poster artwork.
+    const phoneGate = gateScene && isCompactPhoneLandscape();
+    const baseArtwork = gateScene && !phoneGate ? gateArtwork : parkIllustration;
     if(W/H<1.1 && gateScene && baseArtwork.complete&&baseArtwork.naturalWidth){
       sx.setTransform(DPR,0,0,DPR,0,0);sx.filter='blur(22px) brightness(.42)';
       sx.drawImage(baseArtwork,-32,-32,W+64,H+64);sx.filter='none';
@@ -796,9 +805,10 @@ const mobileDeviceLike=()=>{
 function updateOrientationPrompt(){
   const vw=window.visualViewport?.width||window.innerWidth;
   const vh=window.visualViewport?.height||window.innerHeight;
+  // The live viewport is more reliable than ScreenOrientation.type on
+  // some mobile browsers, which can briefly retain the previous value.
   const mediaPortrait=!!window.matchMedia?.('(orientation: portrait)').matches;
-  const screenType=window.screen?.orientation?.type||'';
-  const portrait=screenType ? screenType.startsWith('portrait') : (mediaPortrait || vh>vw);
+  const portrait = Math.abs(vw-vh) > 24 ? vh > vw : mediaPortrait;
   const isMobile=mobileDeviceLike();
   const show=isMobile && portrait;
   document.body.classList.toggle('phone-landscape',isMobile && !portrait);
@@ -874,6 +884,8 @@ async function goHome(){
     fl.className='fade';setTimeout(()=>fl.className='',2200);
 }
 $('#enterBtn').onclick=()=>enterWorld();
+const phoneIntroBtn=$('#phoneIntroBtn');
+if(phoneIntroBtn) phoneIntroBtn.addEventListener('click',()=>enterWorld('work'));
 $$('.gnav button').forEach(b=>b.onclick=()=>enterWorld(b.dataset.go||null));
 $('#homeBtn').onclick=goHome;
 
@@ -1141,9 +1153,7 @@ function __frame(now){
     // On compact phones held horizontally, fit the entire 16:9 artwork inside
     // the shorter viewport dimension. The CSS background fills the side gutters,
     // while the full composition and all mapped touch targets remain visible.
-    const compactPhoneLandscape = W > H && H <= 560 && W <= 1100 &&
-      (/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent||'') ||
-       (navigator.maxTouchPoints || 0) > 0 || !!window.matchMedia?.('(pointer: coarse)').matches);
+    const compactPhoneLandscape = isCompactPhoneLandscape() && H<=560;
     const baseScale = compactPhoneLandscape
       ? Math.min(W/WORLD_W, H/WORLD_H)
       : Math.max(W/WORLD_W, H/WORLD_H);

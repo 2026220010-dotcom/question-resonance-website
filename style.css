@@ -600,7 +600,9 @@ html, body {
   min-height:0 !important;
   overflow:hidden !important;
   overscroll-behavior:none !important;
-  background:#05060e url("world-background.webp") center center / cover no-repeat fixed !important;
+  /* Keep only a quiet colour field behind the scene canvas. */
+  background:#05060e !important;
+  background-image:none !important;
 }
 #world {
   position:fixed !important;
@@ -610,13 +612,12 @@ html, body {
   max-width:none !important;
   max-height:none !important;
   display:block !important;
-  background:#05060e url("world-illustration.webp") center center / cover no-repeat fixed;
+  /* The JS renderer paints exactly one scene image into this canvas. */
+  background:transparent !important;
+  background-image:none !important;
   touch-action:none !important;
 }
-body.mode-cine #world,
-body.mode-world #world {
-  background-image:url("world-background.webp");
-}
+#illustrationLayer {display:none !important;background:none !important;background-image:none !important;}
 #artHotspots button.art-enter {
   display:flex;
   align-items:center;
@@ -1075,4 +1076,121 @@ body.orientation-required {overflow:hidden !important;touch-action:none !importa
     width:min(360px,72vw) !important;max-height:calc(100dvh - 16px) !important;
     transform:none !important;
   }
+}
+
+
+/* ============================================================
+   MOBILE GATE RECOVERY · single scene canvas + readable intro
+   The canvas alone paints the background. On phones, use the clean
+   park plate and reveal the HTML title/navigation as real text.
+   ============================================================ */
+html, body {
+  background:#070b1b !important;
+  background-image:none !important;
+}
+#world {
+  background:transparent !important;
+  background-image:none !important;
+}
+#illustrationLayer {
+  display:none !important;
+  background:none !important;
+  background-image:none !important;
+}
+
+body.phone-landscape.mode-gate #gate {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  transform:none !important;
+  filter:none !important;
+  z-index:20 !important;
+  pointer-events:none !important;
+}
+body.phone-landscape.mode-gate #gate::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(3,6,19,.78) 0%,rgba(3,6,19,.5) 37%,rgba(3,6,19,.08) 72%,transparent 100%),
+             linear-gradient(0deg,rgba(3,5,17,.35),transparent 38%);
+}
+body.phone-landscape.mode-gate #gate > * {pointer-events:auto}
+body.phone-landscape.mode-gate #artHotspots {display:none !important;visibility:hidden !important}
+body.phone-landscape.mode-gate .logo {
+  left:14px !important;top:8px !important;gap:7px !important;
+  font-size:8px !important;letter-spacing:.12em !important;
+}
+body.phone-landscape.mode-gate .logo .star {width:13px !important;height:13px !important}
+body.phone-landscape.mode-gate .logo i {width:22px !important}
+body.phone-landscape.mode-gate .gnav {
+  display:flex !important;right:12px !important;top:9px !important;
+  gap:clamp(7px,1.4vw,13px) !important;
+  font-size:clamp(6px,1.25vw,8px) !important;letter-spacing:.07em !important;
+}
+body.phone-landscape.mode-gate .gnav button {padding:4px 1px !important;white-space:nowrap}
+body.phone-landscape.mode-gate .titleblock {
+  left:clamp(17px,4vw,34px) !important;
+  top:51% !important;transform:translateY(-50%) !important;
+  width:min(51vw,445px) !important;max-width:51vw !important;
+}
+body.phone-landscape.mode-gate .h1 .the {font-size:clamp(13px,3.2vh,19px) !important;letter-spacing:.18em !important}
+body.phone-landscape.mode-gate .h1 .l2,
+body.phone-landscape.mode-gate .h1 .l3 {
+  font-size:clamp(27px,7.2vh,39px) !important;
+  line-height:.91 !important;letter-spacing:0 !important;white-space:nowrap !important;
+}
+body.phone-landscape.mode-gate .sub {
+  margin:7px 0 !important;font-size:clamp(6px,1.55vh,8px) !important;
+  letter-spacing:.16em !important;gap:7px !important;
+}
+body.phone-landscape.mode-gate .sub::before,
+body.phone-landscape.mode-gate .sub::after {width:12px !important}
+body.phone-landscape.mode-gate .kr {
+  max-width:46vw !important;font-size:clamp(9px,2.25vh,12px) !important;
+  line-height:1.55 !important;letter-spacing:0 !important;
+}
+body.phone-landscape.mode-gate .kr p+p {margin-top:3px !important}
+body.phone-landscape.mode-gate .cta {margin-top:9px !important}
+body.phone-landscape.mode-gate .enter {
+  padding:9px 15px !important;gap:8px !important;
+  font-size:clamp(9px,2.1vh,12px) !important;letter-spacing:.17em !important;
+}
+body.phone-landscape.mode-gate .enter .gem {width:5px !important;height:5px !important}
+body.phone-landscape.mode-gate .enter .wing {width:18px !important}
+body.phone-landscape.mode-gate .gfoot {display:none !important}
+body.phone-landscape.mode-gate .hud-clock {
+  left:auto !important;right:12px !important;top:37px !important;
+  transform:none !important;min-width:0 !important;padding:4px 7px !important;
+  display:grid !important;column-gap:7px !important;
+}
+body.phone-landscape.mode-gate #siteClock {font-size:11px !important;letter-spacing:.06em !important}
+body.phone-landscape.mode-gate #siteDate {font-size:5px !important;padding-left:6px !important}
+body.phone-landscape.mode-gate .hud-clock-label {font-size:5px !important;letter-spacing:.15em !important}
+body.phone-landscape.mode-gate .hud-footer {display:none !important}
+body.phone-landscape.mode-gate .phone-intro-card {
+  display:flex !important;flex-direction:column;align-items:flex-start;gap:6px;
+  position:absolute;left:53%;right:14px;bottom:clamp(43px,11vh,58px);
+  width:auto;max-width:390px;padding:10px 12px 9px;
+  border:1px solid rgba(217,230,255,.28);border-radius:3px;
+  background:linear-gradient(135deg,rgba(7,12,32,.78),rgba(27,32,72,.56));
+  box-shadow:0 8px 28px rgba(0,0,0,.22),inset 0 0 22px rgba(190,210,255,.055);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  color:#eaf0ff;pointer-events:auto !important;
+}
+.phone-intro-card {display:none}
+.phone-intro-kicker {font:6px var(--disp);letter-spacing:.2em;color:#aebfe9}
+.phone-intro-card p {font:clamp(8px,1.9vh,10px)/1.55 var(--kr);letter-spacing:0;color:#dce5fb}
+.phone-intro-card button {
+  display:inline-flex;align-items:center;gap:8px;margin-top:1px;padding:5px 9px;
+  border:1px solid rgba(215,229,255,.42);border-radius:2px;
+  color:#fff;font:7px var(--disp);letter-spacing:.12em;
+  background:rgba(147,169,235,.12);touch-action:manipulation;
+}
+.phone-intro-card button:active {background:rgba(173,194,255,.28)}
+@media screen and (orientation:landscape) and (max-height:390px) {
+  body.phone-landscape.mode-gate .titleblock {top:53% !important;width:49vw !important}
+  body.phone-landscape.mode-gate .phone-intro-card {bottom:38px !important;left:53% !important;right:9px !important;padding:7px 9px !important}
+  body.phone-landscape.mode-gate .phone-intro-card p {font-size:8px !important}
+  body.phone-landscape.mode-gate .hud-clock {top:31px !important;right:9px !important}
 }
