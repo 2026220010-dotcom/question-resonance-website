@@ -781,6 +781,32 @@ if(fullscreenBtn){
 }
 
 
+/* ════════ 모바일 가로 화면 안내 ════════
+   CSS pointer media queries alone are unreliable in some mobile browsers.
+   Detect mobile devices in JS and track both viewport and screen orientation. */
+const orientationPrompt=$('#orientationPrompt');
+const mobileDeviceLike=()=>{
+  const ua=navigator.userAgent||'';
+  const uaMobile=/Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua);
+  const touchDevice=(navigator.maxTouchPoints||0)>0 || !!window.matchMedia?.('(pointer: coarse)').matches;
+  const shortSide=Math.min(window.screen?.width||window.innerWidth,window.screen?.height||window.innerHeight);
+  return uaMobile || (touchDevice && shortSide<=900);
+};
+function updateOrientationPrompt(){
+  const portrait=window.matchMedia ? window.matchMedia('(orientation: portrait)').matches : window.innerHeight>=window.innerWidth;
+  const show=mobileDeviceLike() && portrait;
+  if(orientationPrompt){
+    orientationPrompt.classList.toggle('show',show);
+    orientationPrompt.setAttribute('aria-hidden',String(!show));
+  }
+  document.body.classList.toggle('orientation-required',show);
+}
+updateOrientationPrompt();
+window.addEventListener('resize',updateOrientationPrompt,{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(updateOrientationPrompt,180),{passive:true});
+window.visualViewport?.addEventListener('resize',updateOrientationPrompt,{passive:true});
+screen.orientation?.addEventListener?.('change',()=>setTimeout(updateOrientationPrompt,180));
+
 /* ════════ 입장 연출 ════════ */
 let boostT=1;
 async function enterWorld(goId){
