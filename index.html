@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THE RESONANCE OF QUESTIONS — 질문의 잔향 · 이지유</title>
+<meta name="description" content="이지유(고려대학교 디자인조형학부 26학번)의 미디어 작품 《질문의 잔향》. 질문과 침묵, 파동과 잔향이 이어지는 크리스털 월드를 탐험합니다.">
+<meta name="theme-color" content="#080b1b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="THE RESONANCE OF QUESTIONS — 질문의 잔향">
+<meta property="og:description" content="세계는 대답하지 않지만, 우리는 계속 질문한다. JIYU LEE의 인터랙티브 미디어 작품.">
+<meta property="og:image" content="world-illustration.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="mode-gate">
+<div id="load">LOADING<i></i></div>
+<canvas id="world" aria-label="유리와 별빛으로 이루어진 몽환적인 놀이공원 월드"></canvas>
+<div id="illustrationLayer" aria-hidden="true"></div>
+<!-- Invisible but accessible hit areas aligned to the controls embedded in the supplied illustration. -->
+<div id="artHotspots" role="group" aria-label="메인 일러스트의 실제 인터랙션">
+  <button type="button" class="art-enter" data-action="enter" data-x="405" data-y="565" data-w="440" data-h="122" aria-label="ENTER WORLD — 크리스털 월드 입장" title="ENTER WORLD"><span class="enter-star" aria-hidden="true">✦</span><span class="enter-word">ENTER WORLD</span><span class="enter-star" aria-hidden="true">✦</span><span class="enter-sweep" aria-hidden="true"></span></button>
+  <button type="button" data-action="artist" data-x="1110" data-y="44" data-w="94" data-h="50" aria-label="ABOUT · 작가 소개" title="ABOUT · 작가 소개"></button>
+  <button type="button" data-action="philo" data-x="1225" data-y="44" data-w="132" data-h="50" aria-label="PHILOSOPHY · 작품의 철학" title="PHILOSOPHY"></button>
+  <button type="button" data-action="journey" data-x="1346" data-y="44" data-w="116" data-h="50" aria-label="JOURNEY · 관람의 여정" title="JOURNEY"></button>
+  <button type="button" data-action="making" data-x="1455" data-y="44" data-w="104" data-h="50" aria-label="GALLERY · 제작 과정" title="GALLERY · 제작 과정"></button>
+  <button type="button" data-action="music" data-x="1538" data-y="44" data-w="82" data-h="50" aria-label="MUSIC · 음악 플레이어 열기" title="MUSIC · 음악 플레이어"></button>
+  <button type="button" data-action="letter" data-x="1335" data-y="685" data-w="410" data-h="320" aria-label="작가의 메모를 흰 새에게 받아 읽기" title="작가의 메모"></button>
+  <button type="button" data-action="prev" data-x="194" data-y="754" data-w="44" data-h="54" aria-label="이전 곡" title="이전 곡"></button>
+  <button type="button" data-action="play" data-x="239" data-y="754" data-w="48" data-h="54" aria-label="테마곡 재생 또는 일시정지" title="재생 / 일시정지" aria-pressed="false"></button>
+  <button type="button" data-action="next" data-x="284" data-y="754" data-w="44" data-h="54" aria-label="다음 곡" title="다음 곡"></button>
+  <button type="button" data-action="seek" data-x="399" data-y="755" data-w="154" data-h="30" aria-label="재생 위치 이동" title="재생 위치 이동"></button>
+  <button type="button" data-action="playlist" data-x="548" data-y="755" data-w="116" data-h="52" aria-label="플레이리스트 열기" title="PLAYLIST"></button>
+  <button type="button" data-action="enter" data-x="250" data-y="868" data-w="410" data-h="62" aria-label="SCROLL TO EXPLORE · 세계 탐험 시작" title="SCROLL TO EXPLORE"></button>
+</div>
+<div class="layer scrim"></div><div class="layer vig"></div>
+
+<!-- GATE -->
+<section id="gate">
+    <div class="logo"><span class="star"></span><span>THE RESONANCE<br>OF QUESTIONS</span><i></i></div>
+    <nav class="gnav" aria-label="메뉴"><button data-go="">ENTER</button><button data-go="philo">THE WORLD</button><button data-go="journey">THE JOURNEY</button><button data-go="echo">THE ECHO</button></nav>
+    <div class="titleblock">
+      <svg class="swash" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".8" stop-color="#9fb4ff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="300" cy="150" rx="292" ry="118" transform="rotate(-8 300 150)"/></svg>
+      <h1 class="h1" aria-label="The Resonance of Questions">
+        <span class="the">The</span>
+        <span class="l2"><b>R</b>esonance</span>
+        <span class="l3"><span class="of">of</span><b>Q</b>uestions</span>
+      </h1>
+      <div class="sub">EVERY QUESTION LEAVES AN ECHO</div>
+      <div class="kr"><p>세계는 대답하지 않지만,<br>우리는 계속 질문한다.</p><p>모든 것은 끝내 명확해지지 않는다.</p></div>
+      <div class="cta">
+        <button class="enter" id="enterBtn"><span class="wing l"></span><span class="gem"></span>ENTER WORLD<span class="gem"></span><span class="wing r"></span><span class="sweep"></span></button>
+      </div>
+    </div>
+    <div class="gfoot"><span><span class="star" style="width:16px;height:16px"></span>MOVE YOUR CURSOR · 빛이 따라옵니다</span><i class="ln"></i><span>JIYU LEE · 이지유 · 고려대학교 디자인조형학부 26</span></div>
+</section>
+
+<!-- WORLD UI -->
+<div id="spots"></div>
+<div id="ui">
+    <div class="wlogo"><span class="star" style="width:18px;height:18px"></span><span>THE RESONANCE<br>OF QUESTIONS</span></div>
+    <div class="wtop">
+      <button class="chip" id="musicBtn" aria-label="플레이리스트 열기"><span aria-hidden="true">♫</span><span class="t">PLAYLIST</span></button>
+      <button class="chip" id="muteBtn" aria-label="소리 켜기/끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="mwave" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg><span class="t" id="muteTxt">소리 끄기</span></button>
+      <button class="chip" id="homeBtn"><span>⌂</span><span class="t">처음으로</span></button>
+    </div>
+    <aside id="rec" aria-label="플레이리스트">
+      <header class="rec-heading">
+        <div><small>THE LISTENING ROOM</small><strong>PLAYLIST</strong></div>
+        <button type="button" id="recClose" aria-label="플레이리스트 닫기">×</button>
+      </header>
+      <button class="tog" id="recTog" aria-label="플레이리스트 접기">◂</button>
+      <div class="rec-top">
+        <div class="vinyl"><div class="disc"></div><div class="arm"></div></div>
+        <div class="rec-info">
+          <div class="lab"><span class="eq"><i></i><i></i><i></i><i></i></span>NOW PLAYING</div>
+          <div class="ttl" id="tTitle">가장 눈부신 파도</div><div class="art" id="tArt">Jiyu Lee · Theme Song</div>
+          <div class="next-track" id="tNext">NEXT · Blue Morpho</div>
+          <div class="bar" id="tBar" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          <div class="times"><span id="tCur">0:00</span><span id="tDur">2:59</span></div>
+        </div>
+      </div>
+      <div class="ctrls">
+        <button id="bPrev" aria-label="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button id="pp" aria-label="재생/정지"><svg viewBox="0 0 24 24" id="ppI"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button id="bNext" aria-label="다음 곡"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <ol id="q"></ol>
+      <form id="yt"><input id="ytIn" placeholder="유튜브 링크를 붙여넣어 곡 추가" aria-label="유튜브 링크"><button>추가</button></form>
+    </aside>
+    <nav id="dock" aria-label="월드 탐험"></nav>
+</div>
+
+<!-- Persistent compact music player: remains visible after entering the world. -->
+<aside id="worldPlayer" aria-label="음악 플레이어">
+  <div class="wp-vinyl" aria-hidden="true"><i></i></div>
+  <div class="wp-content">
+    <div class="wp-kicker"><span class="wp-eq"><i></i><i></i><i></i></span> NOW PLAYING</div>
+    <strong id="wpTitle">가장 눈부신 파도</strong>
+    <span id="wpArtist">JIYU LEE · THEME SONG</span>
+    <div class="wp-progress" id="wpProgress" role="slider" tabindex="0" aria-label="음악 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="wp-controls">
+      <button type="button" id="wpPrev" aria-label="이전 곡">⏮</button>
+      <button type="button" id="wpPlay" aria-label="재생">▶</button>
+      <button type="button" id="wpNext" aria-label="다음 곡">⏭</button>
+      <button type="button" id="wpPlaylist">PLAYLIST <span>⌄</span></button>
+    </div>
+  </div>
+</aside>
+<div id="story" aria-live="polite"></div>
+<div id="tip"></div>
+
+<!-- ECHO -->
+<section id="echo"><canvas id="echoCv"></canvas>
+   <div id="echoPanel">
+    <button class="x" id="echoX" aria-label="닫기">✕</button>
+    <div class="stages" id="stages"><span>INTRO</span><span>INPUT</span><span>ANALYSIS</span><span>GENERATION</span><span>RESONANCE</span><span>RETURN</span></div>
+    <div id="eMsg">당신의 질문을 이 호수에 놓아 주세요.</div>
+    <div class="meters" id="meters"><div>감정<i></i></div><div>단어의 반복<i></i></div><div>문장의 길이<i></i></div><div>질문의 불확실성<i></i></div></div>
+    <form id="eForm"><input id="eIn" maxlength="80" autocomplete="off" placeholder="예) 나는 왜 살아가는 걸까?" aria-label="질문 입력"><button id="eGo">질문하기</button></form>
+    <p class="enote">정답은 돌려드리지 않아요. 질문이 만든 파동만 남습니다. 입력한 문장은 저장되지 않습니다.</p>
+    <div class="echo-link" id="echoLink" aria-live="polite">
+      <span class="echo-link-kicker">THE QUESTION CONTINUES</span>
+      <p>이제 질문을 실제 작품에 건네 보세요.</p>
+      <a id="echoVisit" href="https://question-resonance.vercel.app/" target="_blank" rel="noopener">실제 작품에서 질문 이어가기 <span>↗</span></a>
+      <small id="echoLinkHint">실제 질문 페이지 주소가 연결되면 이곳에서 열립니다.</small>
+    </div>
+   </div>
+</section>
+
+<!-- ARCHIVE / TYPOGRAPHIC READING SPACE -->
+<div id="book" role="dialog" aria-modal="true" aria-label="작품 기록">
+  <div class="scroll archive-window" id="scroll">
+    <aside class="archive-rail">
+      <div class="rail-emblem" aria-hidden="true"><span></span><i></i><b>✦</b></div>
+      <div class="rail-kicker">THE RESONANCE ARCHIVE</div>
+      <div class="rail-section" id="bSec">FIELD NOTES</div>
+      <h2 class="rail-title">Questions<br>remain.</h2>
+      <p class="rail-copy">세계는 대답하지 않지만,<br>우리는 계속 질문한다.</p>
+      <div class="rail-bottom"><span>JIYU LEE</span><span>2026</span></div>
+    </aside>
+    <section class="archive-main">
+      <header class="shead">
+        <span class="archive-overline">A RECORD OF UNANSWERED QUESTIONS</span>
+        <button class="x" id="bX" aria-label="닫기">×</button>
+      </header>
+      <div class="pages" id="pages"><article class="page" id="pg"></article></div>
+      <footer class="sfoot">
+        <button id="bP" type="button">이전 장</button>
+        <div class="page-track"><div class="dots" id="dots"></div><span class="pn" id="pn"></span></div>
+        <button id="bN" type="button">다음 장</button>
+      </footer>
+    </section>
+  </div>
+</div>
+
+<!-- THE WHITE BIRD'S FLIGHT -->
+<div id="sky"><canvas id="skyCv"></canvas><div id="skyCap"></div><button class="chip" id="skip" type="button">비행 장면 건너뛰기</button></div>
+<div id="flash"></div>
+<script src="script.js"></script></body></html>
