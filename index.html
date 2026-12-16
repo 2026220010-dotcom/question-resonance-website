@@ -161,4 +161,43 @@
 <!-- THE WHITE BIRD'S FLIGHT -->
 <div id="sky"><canvas id="skyCv"></canvas><div id="skyCap"></div><button class="chip" id="skip" type="button">비행 장면 건너뛰기</button></div>
 <div id="flash"></div>
+<!-- EXHIBITION HUD: live Seoul clock, exhibit metadata and display controls. -->
+<div id="siteHud" aria-label="전시 시스템 정보">
+  <div class="hud-clock" aria-label="서울 현재 시각">
+    <span class="hud-clock-label"><i></i> SEOUL · KST</span>
+    <time id="siteClock" datetime="">--:--:--</time>
+    <span id="siteDate">2026.12.16 WED</span>
+  </div>
+  <div class="hud-footer">
+    <span class="hud-item hud-status"><i></i><span>SYSTEM STATUS <b>ONLINE</b></span></span>
+    <span class="hud-separator" aria-hidden="true"></span>
+    <span class="hud-item"><span class="hud-mini-icon">✦</span> 07 INTERACTIVE STATIONS</span>
+    <span class="hud-separator" aria-hidden="true"></span>
+    <span class="hud-item">DIGITAL EXHIBITION · 2026</span>
+    <button id="fullscreenBtn" type="button" aria-label="전체 화면 전환" title="전체 화면 전환"><span class="fullscreen-glyph" aria-hidden="true">⛶</span><span id="fullscreenLabel">FULL VIEW</span></button>
+  </div>
+</div>
+
+<!-- Cinematic progress panel shown while entering the crystal world. -->
+<div id="entrySequence" aria-hidden="true">
+  <div class="entry-card">
+    <div class="entry-overline"><span>PORTAL SEQUENCE</span><span>NO. 01 / 04</span></div>
+    <div class="entry-stage" id="entryStage">ALIGNING THE GATE</div>
+    <div class="entry-caption" id="entryCaption">잠시, 세계의 파동에 귀를 기울여 주세요.</div>
+    <div class="entry-progress"><i id="entryProgressFill"></i></div>
+    <div class="entry-progress-meta"><span>THE RESONANCE IS BUILDING</span><b id="entryPercent">00%</b></div>
+  </div>
+</div>
+
+<!-- Portrait phones are asked to rotate; the artwork is composed for landscape. -->
+<div id="orientationPrompt" role="status" aria-live="polite">
+  <div class="orientation-panel">
+    <div class="orientation-kicker">A WIDER WORLD AWAITS</div>
+    <div class="rotate-device" aria-hidden="true"><span></span><i></i></div>
+    <h2>휴대폰을 가로로 돌려주세요.</h2>
+    <p>《질문의 잔향》은 가로 화면에 맞춰 설계되었습니다.<br>화면을 회전하면 전시가 이어집니다.</p>
+    <div class="orientation-rule"><i></i><span>PLEASE ROTATE YOUR DEVICE</span><i></i></div>
+  </div>
+</div>
+
 <script src="script.js"></script></body></html>

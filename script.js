@@ -756,25 +756,75 @@ function camTween(to,dur,ease=eio){return new Promise(res=>{tw={from:{x:cam.x,y:
 const camSet=o=>{Object.assign(cam,o);Object.assign(camT,o);tw=null};
 function setMode(m){mode=m;document.body.classList.toggle('mode-gate',m==='gate');document.body.classList.toggle('mode-cine',m==='cine');document.body.classList.toggle('mode-world',m!=='gate'&&m!=='cine');document.body.classList.toggle('locked',m!=='free')}
 
+/* ════════ 전시 HUD · 서울 시각 ════════ */
+const siteClockEl=$('#siteClock'),siteDateEl=$('#siteDate');
+const seoulTimeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const seoulDateFormat=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
+function updateExhibitionClock(){
+    const now=new Date();
+    if(siteClockEl){siteClockEl.textContent=seoulTimeFormat.format(now);siteClockEl.dateTime=now.toISOString();}
+    if(siteDateEl){const p=seoulDateFormat.formatToParts(now);const v=Object.fromEntries(p.map(x=>[x.type,x.value]));siteDateEl.textContent=`${v.year}.${v.month}.${v.day} ${String(v.weekday||'').toUpperCase()}`;}
+}
+updateExhibitionClock();setInterval(updateExhibitionClock,1000);
+const fullscreenBtn=$('#fullscreenBtn'),fullscreenLabel=$('#fullscreenLabel');
+function syncFullscreenLabel(){if(fullscreenLabel)fullscreenLabel.textContent=document.fullscreenElement?'EXIT FULL VIEW':'FULL VIEW';}
+if(fullscreenBtn){
+    fullscreenBtn.addEventListener('click',async()=>{
+      try{
+        if(document.fullscreenElement) await document.exitFullscreen();
+        else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        else {toast('이 브라우저에서는 전체 화면 전환을 지원하지 않아요.');return;}
+      }catch(_){toast('브라우저 설정에서 전체 화면 전환을 허용해 주세요.');}
+      syncFullscreenLabel();
+    });
+    document.addEventListener('fullscreenchange',syncFullscreenLabel);
+}
+
+
 /* ════════ 입장 연출 ════════ */
 let boostT=1;
 async function enterWorld(goId){
     if(mode!=='gate')return;
     closeMusicPanel();worldSceneActive=false;setMode('cine');initAudio();startMusic();chimeSeq();boostT=9;
-    // 1) Leave the illustrated title screen by flying toward its own Ferris wheel.
-    await camTween({x:WHEEL.x+10,y:WHEEL.y,z:2.35},1.95,t=>t*t*(3-2*t));
+    const entry=$('#entrySequence'),stage=$('#entryStage'),caption=$('#entryCaption'),fill=$('#entryProgressFill'),percent=$('#entryPercent');
+    const setEntry=(label,desc,value)=>{
+      if(stage)stage.textContent=label;
+      if(caption)caption.textContent=desc;
+      if(fill)fill.style.width=value+'%';
+      if(percent)percent.textContent=String(value).padStart(2,'0')+'%';
+    };
+    if(entry){entry.classList.add('show');entry.setAttribute('aria-hidden','false');}
+    setEntry('ALIGNING THE GATE','잠시, 세계의 파동에 귀를 기울여 주세요.',8);
+
+    // 1) A slower approach gives the illustrated Ferris wheel time to become the portal.
+    await camTween({x:WHEEL.x+10,y:WHEEL.y,z:2.35},2.75,t=>t*t*(3-2*t));
+    setEntry('PORTAL RESONANCE','흩어진 빛이 하나의 통로로 모이고 있습니다.',29);
+    await sleep(900);
+
+    // 2) The portal opens gradually before the scene changes beneath the light.
     const fl=$('#flash');fl.className='on';chime(110,.2,5,0);chime(220,.12,5,.1);
-    // 2) Under the white portal flash, swap to a second, UI-free park environment.
-    //    The extracted original wheel, seven visitors and the original dove now animate there.
-    await sleep(760);
+    setEntry('CROSSING THE THRESHOLD','빛의 문 너머로, 새로운 풍경이 이어집니다.',48);
+    await sleep(1050);
     worldSceneActive=true;
     camSet({x:WHEEL.x+10,y:WHEEL.y,z:1.62});
     boostT=1.15;
     fl.className='fade';
-    const flight=camTween({x:836,y:470,z:1.0},3.45,eio);
-    await flight;
-    fl.className='';
+
+    // 3) Travel through the gate and reveal the full crystal park at a measured pace.
+    setEntry('THE WORLD IS UNFOLDING','질문의 잔향이 머무는 장소를 천천히 보여드립니다.',67);
+    await camTween({x:836,y:470,z:1.0},4.65,eio);
+
+    // 4) A quiet settling movement completes the arrival instead of cutting straight to play.
+    setEntry('ARRIVING IN THE WORLD','당신의 속도로 이 세계를 둘러보세요.',88);
+    await camTween({x:836,y:470,z:.94},1.8,eout);
+    camSet({x:836,y:470,z:1.0});
     setMode('free');
+    setEntry('WORLD SYSTEM ONLINE','이제, 빛나는 장소를 선택해 보세요.',100);
+    await sleep(650);
+    if(entry){entry.classList.remove('show');entry.setAttribute('aria-hidden','true');}
+    await sleep(550);
+    fl.className='';
+
     const st=story([
       '<small>THE RESONANCE OF QUESTIONS</small>이곳은 이지유의 기말 아이디어 《질문의 잔향》에서 태어난 세계입니다.',
       '세계는 대답하지 않지만, 우리는 계속 질문한다.',

@@ -1,0 +1,9 @@
+질문의 잔향 UI 업데이트
+
+기존 GitHub 저장소 최상위에서 아래 3개 파일을 같은 이름으로 교체해 주세요.
+- index.html
+- style.css
+- script.js
+
+기존 이미지, 음원, vercel.json 파일은 그대로 두면 됩니다.
+Vercel은 GitHub 커밋 후 자동 재배포됩니다.
