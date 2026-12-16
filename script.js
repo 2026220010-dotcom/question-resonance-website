@@ -884,8 +884,6 @@ async function goHome(){
     fl.className='fade';setTimeout(()=>fl.className='',2200);
 }
 $('#enterBtn').onclick=()=>enterWorld();
-const phoneIntroBtn=$('#phoneIntroBtn');
-if(phoneIntroBtn) phoneIntroBtn.addEventListener('click',()=>enterWorld('work'));
 $$('.gnav button').forEach(b=>b.onclick=()=>enterWorld(b.dataset.go||null));
 $('#homeBtn').onclick=goHome;
 
@@ -1069,6 +1067,8 @@ function openBook(key,page=0){
     bk=BOOKS[key];if(!bk && key==='letter')bk={sec:'A NOTE ON THE WILL TO SHINE · 작가의 메모',pages:LETTER};
     if(key==='letter')bk={sec:'A NOTE ON THE WILL TO SHINE · 작가의 메모',pages:LETTER};
     if(!bk)return;bi=Math.min(page,bk.pages.length-1);$('#bSec').textContent=bk.sec;
+    const archiveHeading=$('#archiveHeading');if(archiveHeading)archiveHeading.textContent=bk.sec;
+    document.body.classList.add('reading-open');
     book.dataset.section=key;book.classList.add('show');scrollEl.classList.remove('open');void scrollEl.offsetWidth;scrollEl.classList.add('open');
     $('#dots').innerHTML=bk.pages.map((_,i)=>`<i data-i="${i}"></i>`).join('');$$('#dots i').forEach(d=>d.onclick=()=>turn(+d.dataset.i));
     pgEl.innerHTML='';setTimeout(()=>{renderPage(bk.pages[bi]);updNav()},380);chime(PENTA[1],.05,3);chime(PENTA[4],.04,3,.15);updNav();
@@ -1084,7 +1084,7 @@ function turn(to){
     setTimeout(()=>{old.remove();pgEl.classList.remove('inb');bBusy=false},880);
 }
 $('#bN').onclick=()=>turn(bi+1);$('#bP').onclick=()=>turn(bi-1);
-function closeBookNow(){book.classList.remove('show');stopGlyphs();if(book.dataset.section==='letter')birdState=null;}
+function closeBookNow(){book.classList.remove('show');document.body.classList.remove('reading-open');stopGlyphs();if(book.dataset.section==='letter')birdState=null;}
 function closeBook(cb){if(!book.classList.contains('show'))return cb&&cb();book.style.animation='none';book.style.transition='opacity .6s';book.style.opacity=0;
     setTimeout(()=>{closeBookNow();book.style.opacity='';book.style.transition='';book.style.animation='';setMode('free');if(cb)cb();else backToFree()},600)}
 $('#bX').onclick=()=>closeBook();

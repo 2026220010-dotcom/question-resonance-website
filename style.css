@@ -1194,3 +1194,129 @@ body.phone-landscape.mode-gate .phone-intro-card {
   body.phone-landscape.mode-gate .phone-intro-card p {font-size:8px !important}
   body.phone-landscape.mode-gate .hud-clock {top:31px !important;right:9px !important}
 }
+
+/* ============================================================
+   MOBILE READING MODE · full-screen, readable archive panels
+   The reading surface must sit above every world control and use
+   the complete landscape viewport instead of a narrow side-by-side card.
+   ============================================================ */
+#book {z-index:130 !important;isolation:isolate}
+#book.show {pointer-events:auto !important}
+body.reading-open {overflow:hidden !important}
+body.reading-open #artHotspots,
+body.reading-open #worldPlayer,
+body.reading-open #ui,
+body.reading-open #spots,
+body.reading-open #story,
+body.reading-open #tip {pointer-events:none !important}
+body.reading-open #artHotspots {visibility:hidden !important;opacity:0 !important}
+body.reading-open #worldPlayer,
+body.reading-open #ui,
+body.reading-open #spots,
+body.reading-open #story,
+body.reading-open #tip {visibility:hidden !important}
+
+/* The phone's horizontal viewport becomes the reading page itself. */
+@media screen and (orientation:landscape) and (max-height:700px) {
+  #book,
+  #book.show {
+    position:fixed !important;inset:0 !important;
+    width:100vw !important;height:100vh !important;height:100dvh !important;
+    min-height:0 !important;padding:0 !important;margin:0 !important;
+    display:none;place-items:stretch !important;overflow:hidden !important;
+    background:radial-gradient(ellipse at 48% 0%,rgba(65,82,151,.32),rgba(3,6,20,.97) 74%) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(1.2) !important;
+    backdrop-filter:blur(18px) saturate(1.2) !important;
+  }
+  #book.show {display:grid !important}
+  .archive-window {
+    width:100vw !important;max-width:none !important;
+    height:100vh !important;height:100dvh !important;
+    min-height:0 !important;max-height:none !important;
+    display:grid !important;grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    border:0 !important;border-radius:0 !important;
+    overflow:hidden !important;transform:none !important;opacity:1 !important;
+    box-shadow:none !important;background:linear-gradient(145deg,rgba(14,22,53,.96),rgba(4,7,22,.985)) !important;
+  }
+  .archive-rail {display:none !important}
+  .archive-main {
+    display:flex !important;flex-direction:column !important;
+    width:100% !important;height:100% !important;min-width:0 !important;min-height:0 !important;
+    overflow:hidden !important;background:transparent !important;
+  }
+  .shead {
+    flex:0 0 auto !important;min-height:42px !important;
+    display:flex !important;align-items:center !important;justify-content:space-between !important;
+    gap:10px !important;
+    padding:calc(5px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 5px calc(14px + env(safe-area-inset-left,0px)) !important;
+    border-bottom:1px solid rgba(202,220,255,.16) !important;
+  }
+  #archiveHeading {
+    display:block !important;min-width:0 !important;overflow:hidden !important;
+    text-overflow:ellipsis !important;white-space:nowrap !important;
+    font-size:clamp(8px,1.8vh,11px) !important;letter-spacing:.16em !important;
+    color:#bdcbed !important;
+  }
+  .shead .x {
+    display:grid !important;place-items:center !important;flex:0 0 34px !important;
+    width:34px !important;height:34px !important;min-width:34px !important;
+    border:1px solid rgba(220,232,255,.48) !important;
+    background:rgba(168,190,245,.12) !important;font-size:21px !important;
+  }
+  .archive-main .pages {
+    position:relative !important;display:block !important;
+    flex:1 1 0 !important;width:100% !important;height:0 !important;
+    min-height:0 !important;overflow:hidden !important;
+  }
+  .archive-main .page {
+    position:absolute !important;inset:0 !important;
+    width:100% !important;height:100% !important;
+    overflow-x:hidden !important;overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch !important;overscroll-behavior:contain !important;
+    padding:clamp(14px,3.2vh,24px) clamp(18px,5vw,52px) calc(22px + env(safe-area-inset-bottom,0px)) !important;
+    font-size:clamp(13px,2.25vh,17px) !important;
+    line-height:1.78 !important;word-break:keep-all !important;
+    color:#e0e8fb !important;touch-action:pan-y !important;
+  }
+  .archive-main .page h2 {
+    margin:3px 0 13px !important;
+    font-size:clamp(23px,5vh,36px) !important;line-height:1.2 !important;
+  }
+  .archive-main .page h2 small {font-size:8px !important;letter-spacing:.2em !important;margin-bottom:8px !important}
+  .archive-main .page h3 {font-size:1.22em !important;margin:1.1em 0 .35em !important}
+  .archive-main .page p {margin:.72em 0 !important}
+  .archive-main .page p.lead {font-size:1.08em !important;line-height:1.75 !important}
+  .archive-main .page blockquote {margin:1em 0 !important;padding:.75em 1em !important}
+  .archive-main .page .grid {grid-template-columns:repeat(auto-fit,minmax(180px,1fr)) !important;gap:9px !important}
+  .archive-main .page .card {padding:10px 12px !important}
+  .archive-main .page canvas.glyph {height:clamp(66px,16vh,110px) !important}
+  .sfoot {
+    flex:0 0 auto !important;min-height:46px !important;
+    padding:5px calc(12px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px)) !important;
+    gap:8px !important;border-top:1px solid rgba(210,225,255,.16) !important;
+    background:rgba(5,9,27,.68) !important;
+  }
+  .sfoot button {padding:7px 12px !important;font-size:11px !important;white-space:nowrap !important}
+  .page-track {gap:4px !important}
+  .dots {gap:5px !important}
+  .dots i {width:4px !important;height:4px !important}
+  .pn {font-size:8px !important}
+  body.reading-open #worldPlayer,
+  body.reading-open #ui,
+  body.reading-open #spots,
+  body.reading-open #story,
+  body.reading-open #tip {display:none !important}
+}
+
+/* A smaller secondary recommendation under the rotation message. */
+.orientation-note {
+  display:block;margin-top:12px !important;
+  color:rgba(190,203,232,.62) !important;
+  font:10px/1.5 var(--kr) !important;letter-spacing:.02em !important;
+}
+@media screen and (max-width:820px) {
+  .orientation-note {font-size:9px !important;margin-top:9px !important}
+}
+/* Remove all remnants of the retired extra phone-intro card. */
+.phone-intro-card,#phoneIntroBtn {display:none !important}
